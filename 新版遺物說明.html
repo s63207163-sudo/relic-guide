@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新天上碑 新版遺物改版與進化終極攻略手冊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        
+        /* 共用容器設定 */
+        .wrapper { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+        .container-box { background: white; border-radius: 0 0 12px 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+        header { background: #1e40af; color: white; padding: 2.5rem 2rem; text-align: center; border-radius: 12px 12px 0 0; }
+        .content { padding: 2rem; }
+        
+        /* 頁籤按鈕樣式 */
+        .tab-btn { padding: 12px 24px; font-weight: 700; font-size: 1.1rem; border-radius: 12px 12px 0 0; transition: all 0.2s; cursor: pointer; border: 1px solid transparent; margin-right: 4px; }
+        .tab-btn.active { background: white; color: #1e40af; border-color: #e2e8f0; border-bottom-color: white; transform: translateY(1px); }
+        .tab-btn.inactive { background: #e2e8f0; color: #64748b; border-color: #cbd5e1; }
+        .tab-btn.inactive:hover { background: #cbd5e1; color: #334155; }
+
+        /* 表格與指南樣式 */
+        .guide-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; border: 1px solid #e2e8f0; font-size: 0.95rem; }
+        .guide-table th, .guide-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .guide-table th { background-color: #f1f5f9; color: #334155; font-weight: 700; }
+        .guide-table tr:nth-child(even) { background-color: #f9fafb; }
+        
+        .section-title { border-left: 5px solid #3b82f6; padding-left: 15px; margin: 3rem 0 1.5rem 0; font-size: 1.5rem; font-weight: 700; color: #1e3a8a; }
+        .highlight-gold { color: #d97706; font-weight: 700; }
+        .highlight-blue { color: #2563eb; font-weight: 700; }
+        .highlight-red { color: #dc2626; font-weight: 700; }
+        .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .info-box h3 { font-weight: 700; margin-bottom: 0.5rem; color: #1e40af; }
+        .note-box { background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; padding: 1rem; color: #92400e; margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+        /* 試算表樣式 */
+        .calc-input { text-align: center; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 4px; font-size: 1rem; font-weight: bold; color: #1e293b; background: white; transition: all 0.2s; width: 3.5rem; }
+        .calc-input:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; border-color: #e2e8f0; }
+        .calc-input:focus:not(:disabled) { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+        .calc-chk { width: 1.2rem; height: 1.2rem; cursor: pointer; accent-color: #2563eb; margin-right: 4px; }
+        .calc-chk:disabled { cursor: not-allowed; filter: grayscale(100%); opacity: 0.5; }
+        
+        .stage-1 { border-left: 6px solid #3b82f6; }
+        .stage-2 { border-left: 6px solid #f59e0b; }
+        .stage-3 { border-left: 6px solid #ef4444; }
+        .input-wrapper.locked { opacity: 0.5; filter: grayscale(100%); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- 頁籤控制區 -->
+    <div class="flex items-end px-2" style="border-bottom: 1px solid #e2e8f0;">
+        <button id="btn-guide" onclick="switchTab('guide')" class="tab-btn active">📖 終極攻略手冊</button>
+        <button id="btn-calc" onclick="switchTab('calc')" class="tab-btn inactive">🧮 強化點數試算表</button>
+    </div>
+
+    <div class="container-box">
+        <header>
+            <h1 class="text-3xl font-bold mb-2">新天上碑 新版遺物改版與進化</h1>
+            <p class="opacity-90 text-sm">韓方更新日期：2025.08.07 | 皇朝彙整日期：2026.02.12 | 彙整內容：任務、兌換、強化、進化與試算</p>
+        </header>
+
+        <!-- ==================== 分頁一：攻略手冊 ==================== -->
+        <div id="tab-guide" class="content block">
+            <!-- 更新摘要 -->
+            <div class="info-box">
+                <h3>[!] 更新核心摘要</h3>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li><strong>遺物統合：</strong> 全職業 5 種遺物合併為 <span class="highlight-blue">天神歸月</span>。</li>
+                    <li><strong>材料整合：</strong> 強化材料統整為 <span class="highlight-gold">遺物點數(金)</span>，銀點數以 3:1 比例自動轉換。</li>
+                    <li><strong>進化開放：</strong> 新增二階「眞天神歸月」與三階「神天神歸月」。</li>
+                    <li><strong>數據重置：</strong> 改版後強化進度初始化，所消耗點數將全額返還至角色。</li>
+                </ul>
+            </div>
+
+            <!-- 一、道具取得與兌換 -->
+            <h2 class="section-title">一、 道具取得與兌換管道</h2>
+            
+            <h3 class="font-bold text-lg mb-2 text-slate-800">1. 遺物獲取與商店購買</h3>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th width="25%">取得途徑 / 兌換項目</th>
+                        <th width="50%">詳細說明</th>
+                        <th width="25%">備註</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold text-blue-800">超連遺物任務</td>
+                        <td>名號「無極大道」以上。前往<strong>超連村</strong>尋找 <strong>超連裝備師 NPC [遺物]</strong>。需至「聖女峰」收集 100 個聖女之淚繳回。</td>
+                        <td>獲得「天神歸月」</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold text-blue-800">神仙變身任務</td>
+                        <td>神仙職業維持原有的神仙變身獲得方式。</td>
+                        <td>獲得「天神歸月」</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold text-blue-800">奇功商店購買</td>
+                        <td>新增「遺物提升券(1000)」。售價：80萬奇功點 + 8千萬銀錢。</td>
+                        <td>不可交易 / 不可保管</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="font-bold text-lg mb-2 mt-6 text-slate-800">2. 舊版點數與相關道具轉換</h3>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th width="30%">原持有道具 / 點數</th>
+                        <th width="40%">改版後轉換結果</th>
+                        <th width="30%">備註比例 / 說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold text-amber-700">未確認遺物</td>
+                        <td>兌換為 5 個「遺物提升券(1000)」</td>
+                        <td><span class="text-green-600 font-bold">可交易 / 可保管</span> (等同5,000金點)</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold text-amber-700">遺物兌換券</td>
+                        <td>兌換為 1 個「遺物進化券」</td>
+                        <td>用於 1階→2階 進化</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold text-amber-700">持有的遺物點數(銀)</td>
+                        <td>按比例自動轉為「遺物點數(金)」</td>
+                        <td><span class="font-bold text-red-600">3 : 1</span> 轉換 (例: 400銀轉為134金)</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">遺物提升券(銀)(2000) / (黃金字)</td>
+                        <td>名稱變更為「遺物提升券(700)」</td>
+                        <td>使用獲得金點數 700 點</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">遺物提升券(銀)(百)</td>
+                        <td>名稱變更為「遺物提升券(40)」</td>
+                        <td>使用獲得金點數 40 點</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">遺物提升券(銀)(50)</td>
+                        <td>名稱變更為「遺物提升券(20)」</td>
+                        <td>使用獲得金點數 20 點</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">遺物提升券(銀)</td>
+                        <td>名稱變更為「遺物提升券(4)」</td>
+                        <td>使用獲得金點數 4 點</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold text-blue-600">5次先行任務獎勵</td>
+                        <td>原獎勵(金1000/銀1000) 變更為 <strong>遺物點數(金) 1,400 點</strong></td>
+                        <td>任務獎勵統一發放金點數</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 二、返還補償基準 -->
+            <h2 class="section-title">二、 初始化點數返還補償基準</h2>
+            <div class="note-box">
+                ※ 舊版遺物若處於 Max 強化狀態，更新後將直接返還以下數值之「金點數」。
+            </div>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>職業類別</th>
+                        <th>舊版 Max 消耗 (金)</th>
+                        <th>舊版 Max 消耗 (銀)</th>
+                        <th>整合後返還總計 (金)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>劍 / 刀 / 槍 / 爪</td>
+                        <td>37,000 點</td>
+                        <td>83,500 點</td>
+                        <td class="font-bold text-blue-700">64,834 點</td>
+                    </tr>
+                    <tr>
+                        <td>神仙</td>
+                        <td>28,600 點</td>
+                        <td>67,300 點</td>
+                        <td class="font-bold text-blue-700">51,034 點</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-500 mb-8">※ 提醒：新版「天神歸月」14項能力強化至 Max 精準需要 64,800 金點。</p>
+
+            <!-- 三、進化路徑 -->
+            <h2 class="section-title">三、 遺物進化路徑 (神秘老人)</h2>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>階段變動</th>
+                        <th>進化目標</th>
+                        <th>材料需求 (擇一即可)</th>
+                        <th>成功率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1階 → 2階</td>
+                        <td class="font-bold text-blue-600">眞天神歸月</td>
+                        <td>遺物進化券 1個 或 金塊 10,000個</td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td>2階 → 3階</td>
+                        <td class="font-bold text-red-600">神天神歸月</td>
+                        <td>遺物進化券 2個 或 金塊 20,000個</td>
+                        <td>100%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 四、三階段強化屬性對照總表 -->
+            <h2 class="section-title">四、 三階段強化數值與 Max 總值對照表</h2>
+            <div class="overflow-x-auto">
+                <table class="guide-table text-xs">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">屬性強化選項</th>
+                            <th colspan="2" class="text-center bg-blue-50 text-blue-800">1階 (天神)</th>
+                            <th colspan="2" class="text-center bg-amber-50 text-amber-800">2階 (眞天神)</th>
+                            <th colspan="2" class="text-center bg-red-50 text-red-800">3階 (神天神)</th>
+                            <th colspan="4" class="text-center bg-slate-200">各階達成 Max 之屬性與總和</th>
+                        </tr>
+                        <tr>
+                            <th>單次金點</th>
+                            <th>次數</th>
+                            <th>單次金點/機率</th>
+                            <th>次數</th>
+                            <th>單次金點/機率</th>
+                            <th>次數</th>
+                            <th class="text-blue-700">1階屬性</th>
+                            <th class="text-amber-700">2階屬性</th>
+                            <th class="text-red-700">3階屬性</th>
+                            <th class="text-slate-800">1~3階總和</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>外功 +400</td><td>160</td><td>5</td><td>500 / 50%</td><td>15</td><td>2,000 / 20%</td><td>20</td><td class="text-blue-700">2,000</td><td class="text-amber-700">6,000</td><td class="text-red-700">8,000</td><td class="font-bold text-red-600">16,000</td></tr>
+                        <tr><td>內功 +6,000</td><td>200</td><td>5</td><td>600 / 50%</td><td>15</td><td>2,200 / 20%</td><td>20</td><td class="text-blue-700">30,000</td><td class="text-amber-700">90,000</td><td class="text-red-700">120,000</td><td class="font-bold text-red-600">240,000</td></tr>
+                        <tr><td>負重 +5,000</td><td>300</td><td>5</td><td>800 / 50%</td><td>5</td><td>3,000 / 20%</td><td>10</td><td class="text-blue-700">25,000</td><td class="text-amber-700">25,000</td><td class="text-red-700">50,000</td><td class="font-bold text-red-600">100,000</td></tr>
+                        <tr><td>武功防禦 +1%</td><td>300</td><td>20</td><td>2,000 / 50%</td><td>10</td><td>5,000 / 20%</td><td>10</td><td class="text-blue-700">+20%</td><td class="text-amber-700">+10%</td><td class="text-red-700">+10%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>敏捷 +300</td><td>500</td><td>5</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="text-blue-700">1,500</td><td class="text-slate-400 text-center">-</td><td class="text-slate-400 text-center">-</td><td class="font-bold text-red-600">1,500</td></tr>
+                        <tr><td>力量 +500</td><td>1,800</td><td>5</td><td>4,000 / 50%</td><td>15</td><td>10,000 / 20%</td><td>20</td><td class="text-blue-700">2,500</td><td class="text-amber-700">7,500</td><td class="text-red-700">10,000</td><td class="font-bold text-red-600">20,000</td></tr>
+                        <tr><td>暴擊機率 +1%</td><td>800</td><td>5</td><td>3,000 / 50%</td><td>15</td><td>12,000 / 20%</td><td>20</td><td class="text-blue-700">+5%</td><td class="text-amber-700">+15%</td><td class="text-red-700">+20%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>暴擊傷害 +1%</td><td>250</td><td>25</td><td>3,000 / 50%</td><td>5</td><td>12,000 / 20%</td><td>10</td><td class="text-blue-700">+25%</td><td class="text-amber-700">+5%</td><td class="text-red-700">+10%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>體力 +6,000</td><td>800</td><td>5</td><td>2,000 / 50%</td><td>15</td><td>12,000 / 20%</td><td>20</td><td class="text-blue-700">30,000</td><td class="text-amber-700">90,000</td><td class="text-red-700">120,000</td><td class="font-bold text-red-600">240,000</td></tr>
+                        <tr><td>近距離武功傷害 +1%</td><td>250</td><td>25</td><td>5,000 / 50%</td><td>5</td><td>15,000 / 20%</td><td>10</td><td class="text-blue-700">+25%</td><td class="text-amber-700">+5%</td><td class="text-red-700">+10%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>熟練度 +200</td><td>1,000</td><td>5</td><td>3,000 / 50%</td><td>15</td><td>15,000 / 20%</td><td>20</td><td class="text-blue-700">1,000</td><td class="text-amber-700">3,000</td><td class="text-red-700">4,000</td><td class="font-bold text-red-600">8,000</td></tr>
+                        <tr><td>遠距離武功傷害 +1%</td><td>300</td><td>25</td><td>5,000 / 50%</td><td>5</td><td>15,000 / 20%</td><td>10</td><td class="text-blue-700">+25%</td><td class="text-amber-700">+5%</td><td class="text-red-700">+10%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>武功傷害 +1%</td><td>400</td><td>20</td><td>3,000 / 50%</td><td>10</td><td>15,000 / 20%</td><td>10</td><td class="text-blue-700">+20%</td><td class="text-amber-700">+10%</td><td class="text-red-700">+10%</td><td class="font-bold text-red-600">+40%</td></tr>
+                        <tr><td>特殊力量提升</td><td>3,000</td><td>1</td><td>8,000 / 50%</td><td>1</td><td>20,000 / 20%</td><td>3</td><td class="text-blue-700">+1,500</td><td class="text-amber-700">+1,500</td><td class="text-red-700">+4,500</td><td class="font-bold text-red-600">+7,500</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 五、覺醒增益效果 -->
+            <h2 class="section-title">五、 遺物覺醒增益 (Buff) 效果詳表</h2>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>遺物名稱</th>
+                        <th>名聲經驗值</th>
+                        <th>力量屬性</th>
+                        <th>持續時間</th>
+                        <th>冷卻時間</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>天神歸月 (1階)</td><td>+10%</td><td>+1,000</td><td><span class="font-bold text-red-600">60 分鐘</span> (原120分)</td><td><span class="font-bold text-red-600">10 小時</span> (原20H)</td></tr>
+                    <tr><td>眞天神歸月 (2階)</td><td>+20%</td><td>+2,000</td><td>90 分鐘</td><td>10 小時</td></tr>
+                    <tr><td>神天神歸月 (3階)</td><td>+50%</td><td>+5,000</td><td>120 分鐘</td><td>10 小時</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==================== 分頁二：試算表 ==================== -->
+        <div id="tab-calc" class="content hidden bg-slate-50">
+            
+            <div class="note-box mb-6 border-l-4 border-red-500 bg-red-50 text-red-800 flex flex-col md:flex-row justify-between items-start md:items-center">
+                <span>
+                    <strong>📌 強化前置解鎖規則：</strong> 
+                    第二階(眞) 需等 <strong>第一階全滿</strong> 才能解鎖；第三階(神) 需等 <strong>前兩階皆全滿</strong> 才可解鎖。
+                </span>
+            </div>
+
+            <div class="flex flex-col xl:flex-row gap-6">
+                
+                <!-- 左側：輸入面板 -->
+                <div class="w-full xl:w-7/12 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4 border-b pb-4">
+                        <h2 class="text-xl font-bold text-slate-800 border-l-4 border-blue-500 pl-3">個別進度勾選與輸入</h2>
+                        <button onclick="resetCalc()" class="text-sm bg-slate-100 hover:bg-slate-200 text-slate-600 px-4 py-2 rounded font-bold transition">↻ 全部歸零</button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 text-left text-slate-500 font-semibold w-1/4">14項屬性</th>
+                                    
+                                    <!-- 1階 Header -->
+                                    <th class="py-2 text-center text-blue-700 font-bold w-1/4 stage-1 align-top bg-blue-50/50">
+                                        天神 (1階)
+                                        <div class="mt-2 flex gap-1 justify-center px-1">
+                                            <button onclick="selectAll(0)" class="text-xs bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded w-1/2 font-bold shadow-sm transition">全選</button>
+                                            <button onclick="deselectAll(0)" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded w-1/2 shadow-sm transition font-bold">取消</button>
+                                        </div>
+                                    </th>
+                                    
+                                    <!-- 2階 Header -->
+                                    <th class="py-2 text-center text-amber-700 font-bold w-1/4 stage-2 align-top bg-amber-50/50">
+                                        眞天神 (2階)
+                                        <div class="mt-2 flex gap-1 justify-center px-1">
+                                            <button onclick="selectAll(1)" id="btn-all-1" class="text-xs bg-amber-500 hover:bg-amber-600 text-white px-2 py-1 rounded w-1/2 font-bold shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">全選</button>
+                                            <button onclick="deselectAll(1)" id="btn-none-1" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded w-1/2 shadow-sm transition font-bold disabled:opacity-50 disabled:cursor-not-allowed">取消</button>
+                                        </div>
+                                    </th>
+
+                                    <!-- 3階 Header -->
+                                    <th class="py-2 text-center text-red-700 font-bold w-1/4 stage-3 align-top bg-red-50/50">
+                                        神天神 (3階)
+                                        <div class="mt-2 flex gap-1 justify-center px-1">
+                                            <button onclick="selectAll(2)" id="btn-all-2" class="text-xs bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded w-1/2 font-bold shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">全選</button>
+                                            <button onclick="deselectAll(2)" id="btn-none-2" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded w-1/2 shadow-sm transition font-bold disabled:opacity-50 disabled:cursor-not-allowed">取消</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="calc-body">
+                                <!-- JS 動態生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 右側：結果面板 -->
+                <div class="w-full xl:w-5/12 flex flex-col gap-4">
+                    <!-- 消耗總結卡片 -->
+                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg border border-slate-700 p-6 text-white sticky top-4">
+                        <h3 class="text-slate-400 text-sm font-bold mb-2">預估累積消耗金點數</h3>
+                        <div class="text-4xl font-black text-yellow-400 drop-shadow-md tracking-tight" id="total-cost">
+                            0
+                        </div>
+                        <div class="flex flex-col gap-2 mt-4 text-sm border-t border-slate-700 pt-4">
+                            <div class="flex justify-between items-center"><span class="text-blue-400">1階 (100%機率): </span><span id="cost-1" class="font-bold text-lg">0</span></div>
+                            <div class="flex justify-between items-center"><span class="text-amber-400">2階 (50%機率): </span><span id="cost-2" class="font-bold text-lg">0</span></div>
+                            <div class="flex justify-between items-center"><span class="text-red-400">3階 (20%機率): </span><span id="cost-3" class="font-bold text-lg">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 屬性加總結果清單 (改成表格明細) -->
+                    <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 shadow-inner overflow-hidden">
+                        <h3 class="text-slate-300 font-bold mb-3 border-b border-slate-600 pb-2">獲得屬性各階明細與總和</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs xl:text-sm text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-600 text-slate-400">
+                                        <th class="pb-2 font-medium w-1/4">能力</th>
+                                        <th class="pb-2 text-center text-blue-400 font-medium">1階</th>
+                                        <th class="pb-2 text-center text-amber-400 font-medium">2階</th>
+                                        <th class="pb-2 text-center text-red-400 font-medium">3階</th>
+                                        <th class="pb-2 text-right text-yellow-400 font-bold">總和</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stat-results">
+                                    <!-- JS 動態生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="text-center text-gray-400 text-xs py-6 mt-4 border-t border-gray-100 mx-8">
+            © 飛天蟒吼 皇朝 彙整翻譯 | 本資料僅供強化試算參考
+        </footer>
+    </div>
+</div>
+
+<!-- 應用程式邏輯 -->
+<script>
+    // 頁籤切換邏輯
+    function switchTab(tabId) {
+        document.getElementById('tab-guide').classList.add('hidden');
+        document.getElementById('tab-calc').classList.add('hidden');
+        
+        document.getElementById('btn-guide').className = 'tab-btn inactive';
+        document.getElementById('btn-calc').className = 'tab-btn inactive';
+        
+        document.getElementById('tab-' + tabId).classList.remove('hidden');
+        document.getElementById('btn-' + tabId).className = 'tab-btn active';
+    }
+
+    // --- 試算表資料設定 (14項能力完整版) ---
+    const statsData = [
+        { id: 'con', name: '外功', inc: 400, isPct: false, max: [5, 15, 20], cost: [160, 500, 2000], rate: [1, 0.5, 0.2] },
+        { id: 'mp', name: '內功', inc: 6000, isPct: false, max: [5, 15, 20], cost: [200, 600, 2200], rate: [1, 0.5, 0.2] },
+        { id: 'weight', name: '負重', inc: 5000, isPct: false, max: [5, 5, 10], cost: [300, 800, 3000], rate: [1, 0.5, 0.2] },
+        { id: 'def', name: '武功防禦', inc: 1, isPct: true, max: [20, 10, 10], cost: [300, 2000, 5000], rate: [1, 0.5, 0.2] },
+        { id: 'agi', name: '敏捷', inc: 300, isPct: false, max: [5, 0, 0], cost: [500, 0, 0], rate: [1, 1, 1] },
+        { id: 'str', name: '力量', inc: 500, isPct: false, max: [5, 15, 20], cost: [1800, 4000, 10000], rate: [1, 0.5, 0.2] },
+        { id: 'crit_r', name: '暴擊機率', inc: 1, isPct: true, max: [5, 15, 20], cost: [800, 3000, 12000], rate: [1, 0.5, 0.2] },
+        { id: 'crit_d', name: '暴擊傷害', inc: 1, isPct: true, max: [25, 5, 10], cost: [250, 3000, 12000], rate: [1, 0.5, 0.2] },
+        { id: 'hp', name: '體力', inc: 6000, isPct: false, max: [5, 15, 20], cost: [800, 2000, 12000], rate: [1, 0.5, 0.2] },
+        { id: 'atk_near', name: '近距離武功傷害', inc: 1, isPct: true, max: [25, 5, 10], cost: [250, 5000, 15000], rate: [1, 0.5, 0.2] },
+        { id: 'mastery', name: '熟練度', inc: 200, isPct: false, max: [5, 15, 20], cost: [1000, 3000, 15000], rate: [1, 0.5, 0.2] },
+        { id: 'atk_far', name: '遠距離武功傷害', inc: 1, isPct: true, max: [25, 5, 10], cost: [300, 5000, 15000], rate: [1, 0.5, 0.2] },
+        { id: 'atk', name: '武功傷害', inc: 1, isPct: true, max: [20, 10, 10], cost: [400, 3000, 15000], rate: [1, 0.5, 0.2] },
+        { id: 'str_sp', name: '力量提升', inc: 1500, isPct: false, max: [1, 1, 3], cost: [3000, 8000, 20000], rate: [1, 0.5, 0.2] }
+    ];
+
+    // 核心初始化
+    function initCalculator() {
+        const tbody = document.getElementById('calc-body');
+        let html = '';
+        
+        statsData.forEach(s => {
+            html += `<tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                <td class="py-2 pl-2 font-bold text-slate-700 text-xs sm:text-sm">${s.name} <span class="text-xs font-normal text-slate-400 block sm:inline">(+${s.inc}${s.isPct?'%':''})</span></td>`;
+            
+            for(let i=0; i<3; i++) {
+                const max = s.max[i];
+                if(max > 0) {
+                    let borderClass = i === 0 ? 'stage-1' : (i === 1 ? 'stage-2' : 'stage-3');
+                    // 預設為全滿(checked + max value)
+                    html += `<td class="py-2 px-1 ${borderClass}">
+                                <div class="input-wrapper flex items-center justify-center transition-all" id="wrapper-${s.id}-${i}">
+                                    <input type="checkbox" id="chk-${s.id}-${i}" checked 
+                                           class="calc-chk" 
+                                           onchange="handleCheckbox('${s.id}', ${i}, ${max})">
+                                    <input type="number" min="0" max="${max}" value="${max}" 
+                                           id="input-${s.id}-${i}" oninput="handleInput('${s.id}', ${i}, ${max})" 
+                                           class="calc-input">
+                                    <span class="text-[10px] text-slate-400 ml-1 w-4">/${max}</span>
+                                </div>
+                             </td>`;
+                } else {
+                    html += `<td class="py-2 px-1 bg-slate-50 text-center text-slate-300 text-xs">無</td>`;
+                }
+            }
+            html += `</tr>`;
+        });
+        
+        tbody.innerHTML = html;
+        
+        // 初始狀態檢查與計算
+        checkLocks();
+        updateResults();
+    }
+
+    // 單一 Checkbox 點擊事件
+    function handleCheckbox(id, stageIndex, max) {
+        const chk = document.getElementById(`chk-${id}-${stageIndex}`);
+        const input = document.getElementById(`input-${id}-${stageIndex}`);
+        if(chk && input) {
+            input.value = chk.checked ? max : 0;
+        }
+        checkLocks();
+        updateResults();
+    }
+
+    // 數字輸入框改變事件
+    function handleInput(id, stageIndex, max) {
+        const input = document.getElementById(`input-${id}-${stageIndex}`);
+        const chk = document.getElementById(`chk-${id}-${stageIndex}`);
+        if(input && chk) {
+            let val = parseInt(input.value) || 0;
+            if (val < 0) input.value = 0;
+            if (val > max) input.value = max;
+            if (input.value === "") input.value = 0;
+            val = parseInt(input.value);
+            
+            // 如果輸入大於 0 就自動打勾，否則取消打勾
+            chk.checked = (val > 0);
+        }
+        
+        checkLocks();
+        updateResults();
+    }
+
+    // 檢查各階段前置鎖定狀態防呆機制
+    function checkLocks() {
+        let isStage1Maxed = true;
+        let isStage2Maxed = true;
+
+        // 檢查一階是否全滿
+        statsData.forEach(s => {
+            if (s.max[0] > 0) {
+                let el = document.getElementById(`input-${s.id}-0`);
+                let val1 = el ? parseInt(el.value) || 0 : 0;
+                if (val1 < s.max[0]) isStage1Maxed = false;
+            }
+        });
+
+        // 檢查二階是否全滿
+        statsData.forEach(s => {
+            if (s.max[1] > 0) {
+                let el = document.getElementById(`input-${s.id}-1`);
+                let val2 = el ? parseInt(el.value) || 0 : 0;
+                if (val2 < s.max[1]) isStage2Maxed = false;
+            }
+        });
+
+        // 套用鎖定狀態
+        statsData.forEach(s => {
+            const chk2 = document.getElementById(`chk-${s.id}-1`);
+            const input2 = document.getElementById(`input-${s.id}-1`);
+            const wrap2 = document.getElementById(`wrapper-${s.id}-1`);
+            
+            const chk3 = document.getElementById(`chk-${s.id}-2`);
+            const input3 = document.getElementById(`input-${s.id}-2`);
+            const wrap3 = document.getElementById(`wrapper-${s.id}-2`);
+            
+            // 防呆：一階沒滿 -> 二階強制歸零並鎖定
+            if (wrap2 && input2 && chk2) {
+                if (!isStage1Maxed) {
+                    input2.disabled = true; chk2.disabled = true;
+                    input2.value = 0; chk2.checked = false;
+                    wrap2.classList.add('locked');
+                } else {
+                    input2.disabled = false; chk2.disabled = false;
+                    wrap2.classList.remove('locked');
+                }
+            }
+            
+            // 防呆：一階或二階沒滿 -> 三階強制歸零並鎖定
+            const canUseStage3 = isStage1Maxed && isStage2Maxed;
+            if (wrap3 && input3 && chk3) {
+                if (!canUseStage3) {
+                    input3.disabled = true; chk3.disabled = true;
+                    input3.value = 0; chk3.checked = false;
+                    wrap3.classList.add('locked');
+                } else {
+                    input3.disabled = false; chk3.disabled = false;
+                    wrap3.classList.remove('locked');
+                }
+            }
+        });
+
+        // 全選按鈕狀態控制
+        const btnAll1 = document.getElementById('btn-all-1');
+        const btnNone1 = document.getElementById('btn-none-1');
+        const btnAll2 = document.getElementById('btn-all-2');
+        const btnNone2 = document.getElementById('btn-none-2');
+        
+        if(btnAll1) btnAll1.disabled = !isStage1Maxed;
+        if(btnNone1) btnNone1.disabled = !isStage1Maxed;
+        
+        if(btnAll2) btnAll2.disabled = !(isStage1Maxed && isStage2Maxed);
+        if(btnNone2) btnNone2.disabled = !(isStage1Maxed && isStage2Maxed);
+
+        return { isStage1Maxed, isStage2Maxed };
+    }
+
+    // 一鍵全選 (填滿 Max 並且打勾)
+    function selectAll(stageIndex) {
+        const { isStage1Maxed, isStage2Maxed } = checkLocks();
+        if (stageIndex === 1 && !isStage1Maxed) {
+            alert("請先將【1階 (天神)】所有屬性點滿！");
+            return;
+        }
+        if (stageIndex === 2 && !(isStage1Maxed && isStage2Maxed)) {
+            alert("請先將【2階 (眞天神)】所有屬性點滿！");
+            return;
+        }
+
+        statsData.forEach(s => {
+            if (s.max[stageIndex] > 0) {
+                const el = document.getElementById(`input-${s.id}-${stageIndex}`);
+                const chk = document.getElementById(`chk-${s.id}-${stageIndex}`);
+                if (el) el.value = s.max[stageIndex];
+                if (chk) chk.checked = true;
+            }
+        });
+        checkLocks();
+        updateResults();
+    }
+
+    // 一鍵取消 (歸零 並且取消打勾)
+    function deselectAll(stageIndex) {
+        statsData.forEach(s => {
+            if (s.max[stageIndex] > 0) {
+                const el = document.getElementById(`input-${s.id}-${stageIndex}`);
+                const chk = document.getElementById(`chk-${s.id}-${stageIndex}`);
+                if (el) el.value = 0;
+                if (chk) chk.checked = false;
+            }
+        });
+        checkLocks();
+        updateResults();
+    }
+
+    // 全部歸零
+    function resetCalc() {
+        deselectAll(0); // 取消第一階段就會連動鎖定並歸零二、三階
+    }
+
+    // 計算總點數並列出各階明細與能力值總和
+    function updateResults() {
+        let cost1 = 0, cost2 = 0, cost3 = 0;
+        let statHTML = '';
+        let hasAnyStat = false;
+
+        statsData.forEach(s => {
+            let el1 = document.getElementById(`input-${s.id}-0`);
+            let s1 = el1 ? parseInt(el1.value) || 0 : 0;
+            
+            let el2 = document.getElementById(`input-${s.id}-1`);
+            let s2 = el2 ? parseInt(el2.value) || 0 : 0;
+            
+            let el3 = document.getElementById(`input-${s.id}-2`);
+            let s3 = el3 ? parseInt(el3.value) || 0 : 0;
+
+            // 依機率計算期望值花費 (花費 / 成功率)
+            cost1 += s1 * s.cost[0];             // 100% 成功
+            cost2 += s2 * s.cost[1] * 2;         // 50% 成功 (期望值 2 倍花費)
+            cost3 += s3 * s.cost[2] * 5;         // 20% 成功 (期望值 5 倍花費)
+
+            // 計算各階段與總加成
+            let val1 = s1 * s.inc;
+            let val2 = s2 * s.inc;
+            let val3 = s3 * s.inc;
+            let totalInc = val1 + val2 + val3;
+            let unit = s.isPct ? '%' : '';
+            
+            if (totalInc > 0) {
+                hasAnyStat = true;
+                statHTML += `
+                    <tr class="border-b border-slate-700/50 hover:bg-slate-700/30 transition">
+                        <td class="py-2 text-slate-300 font-bold whitespace-nowrap">${s.name}</td>
+                        <td class="py-2 text-center text-blue-300">${val1 > 0 ? '+'+val1.toLocaleString()+unit : '<span class="text-slate-600">-</span>'}</td>
+                        <td class="py-2 text-center text-amber-300">${val2 > 0 ? '+'+val2.toLocaleString()+unit : '<span class="text-slate-600">-</span>'}</td>
+                        <td class="py-2 text-center text-red-300">${val3 > 0 ? '+'+val3.toLocaleString()+unit : '<span class="text-slate-600">-</span>'}</td>
+                        <td class="py-2 text-right text-yellow-400 font-bold text-base">+${totalInc.toLocaleString()}${unit}</td>
+                    </tr>
+                `;
+            }
+        });
+
+        if (!hasAnyStat) {
+            statHTML = '<tr><td colspan="5" class="text-slate-500 text-center py-6 text-sm">尚未選擇任何強化屬性</td></tr>';
+        }
+
+        // 刷新介面數值顯示
+        const elCost1 = document.getElementById('cost-1');
+        const elCost2 = document.getElementById('cost-2');
+        const elCost3 = document.getElementById('cost-3');
+        const elTotalCost = document.getElementById('total-cost');
+        const elStatResults = document.getElementById('stat-results');
+
+        if(elCost1) elCost1.innerText = cost1.toLocaleString();
+        if(elCost2) elCost2.innerText = cost2.toLocaleString();
+        if(elCost3) elCost3.innerText = cost3.toLocaleString();
+        if(elTotalCost) elTotalCost.innerText = (cost1 + cost2 + cost3).toLocaleString();
+        if(elStatResults) elStatResults.innerHTML = statHTML;
+    }
+
+    // 強制立即呼叫初始化腳本
+    initCalculator();
+
+</script>
+</body>
+</html>
